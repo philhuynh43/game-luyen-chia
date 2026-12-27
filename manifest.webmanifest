@@ -1,0 +1,21 @@
+{
+ "name": "Nhà của Mây và Nho",
+ "short_name": "Mây và Nho",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffdfe6",
+ "theme_color": "#ffd3de",
+ "icons": [
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
