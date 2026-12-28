@@ -785,9 +785,10 @@ const src=id=>urls[id]||(urls[id]=SPR[id]||POSN[id]||SZ[id]?((window.IMG||{})[id
 // ===== Lưu =====
 const KEY='nha-may-nho-v1';
 const blank=()=>({r:0,w:0,play:0,math:0,ok:0,fail:0,f:{}});
-const fresh=()=>({closed:false,since:Date.now(),days:{},all:blank(),wr:[],coins:220,g220:1,maps:{},clo:{hold2a:1},wear:{girl1:{},girl2:{hold:'hold2a'}},at:0,total:0,today:0,day:'',facts:{},own:{window2:{r:'choi'},ball:{r:'choi'}},pal:{girl1:{r:'choi'},girl2:{r:'choi'}},paper:{},room:'choi',round:0,stk:[],quest:{},goal:'',table:0,best:0,chests:0,snd:true,night:false,golds:0,seen:0,miss:null,play:0,exam:null,lock:0,why:'',pass:0,fail:0,fuel:120,shut:false,snack:{},did:{},draw:'',hang:false,mem:null,spd:{},pace:0,adv:{},exh:[],wday:0,fri:[],nd:{chia:1,nhan:0,cong:0},ac:'chia'});
+const FREE=3*60; // máy mới được chơi tự do 3 phút trước khi phải giải toán
+const fresh=()=>({closed:false,since:Date.now(),days:{},all:blank(),wr:[],coins:220,g220:1,maps:{},clo:{hold2a:1},wear:{girl1:{},girl2:{hold:'hold2a'}},at:0,total:0,today:0,day:'',facts:{},own:{window2:{r:'choi'},ball:{r:'choi'}},pal:{girl1:{r:'choi'},girl2:{r:'choi'}},paper:{},room:'choi',round:0,stk:[],quest:{},goal:'',table:0,best:0,chests:0,snd:true,night:false,golds:0,seen:0,miss:null,play:0,exam:null,lock:0,why:'',pass:0,fail:0,fuel:FREE,f3:1,shut:false,snack:{},did:{},draw:'',hang:false,mem:null,spd:{},pace:0,adv:{},exh:[],wday:0,fri:[],nd:{chia:1,nhan:0,cong:0},ac:'chia'});
 let S=fresh();
-const load=d=>{if(d&&d.own&&d.pal){S=Object.assign(fresh(),d);if(d.closed===undefined)S.closed=!!d.lock;if(d.fuel===undefined){S.fuel=0;S.shut=true}if(!d.g220)S.coins=Math.max(S.coins,220);if(!d.wear){Object.assign(S.clo,d.hatOwn);for(const p in S.wear)if(d.pal[p]?.hat)S.wear[p].hat=d.pal[p].hat}}if(!S.miss){S.miss={};for(const k in S.facts)if(S.facts[k]===0)S.miss[k]={n:1,ok:0}}for(const k in S.miss)S.miss[k].due=0};
+const load=d=>{if(d&&d.own&&d.pal){S=Object.assign(fresh(),d);if(d.closed===undefined)S.closed=!!d.lock;if(d.fuel===undefined){S.fuel=0;S.shut=true}if(!d.f3&&S.total<50&&!S.closed){S.fuel=Math.max(S.fuel,FREE);S.shut=false}if(!d.g220)S.coins=Math.max(S.coins,220);if(!d.wear){Object.assign(S.clo,d.hatOwn);for(const p in S.wear)if(d.pal[p]?.hat)S.wear[p].hat=d.pal[p].hat}}if(!S.miss){S.miss={};for(const k in S.facts)if(S.facts[k]===0)S.miss[k]={n:1,ok:0}}for(const k in S.miss)S.miss[k].due=0};
 let virgin=true,bootAt=0; // virgin: máy này chưa có gì được lưu
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d?.own){load(d);virgin=false;bootAt=S.at||0}}catch(e){}
 if(!S.miss)S.miss={};
